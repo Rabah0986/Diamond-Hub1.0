@@ -1,0 +1,121 @@
+/* 🔵 زر المنيو والقائمة الجانبية (إضافات جديدة) 🔵 */
+.menu-btn {
+    position: absolute; left: 15px; top: 15px;
+    width: 42px; height: 42px; background: #3498db;
+    border: 3px solid #000; border-radius: 8px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px;
+    z-index: 105; cursor: pointer;
+}
+.menu-btn span { width: 22px; height: 4px; background: white; border-radius: 2px; }
+
+#sidebar {
+    position: fixed; top: 0; left: -280px; width: 260px; height: 100%;
+    background: #c6c6c6; border-right: 4px solid #000; z-index: 2000;
+    transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column;
+}
+#sidebar.active { left: 0; }
+#sidebar-overlay {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.7); z-index: 1999;
+}
+.sidebar-header { background: #404040; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #000; }
+.sidebar-title { color: white; font-weight: bold; font-size: 20px; }
+.close-sidebar { color: #ff5555; font-size: 30px; cursor: pointer; font-weight: bold; }
+.sidebar-content { padding: 15px; overflow-y: auto; }
+.sidebar-section { margin-bottom: 20px; text-align: right; }
+.section-label { color: #333; font-weight: bold; margin-bottom: 8px; border-bottom: 2px solid #8b8b8b; padding-bottom: 3px; }
+
+/* أزرار ماين كرافت */
+.mc-btn {
+    width: 100%; padding: 12px; margin-bottom: 8px; border: 3px solid #000; color: white;
+    font-weight: bold; cursor: pointer; box-shadow: inset -4px -4px 0px rgba(0,0,0,0.2);
+}
+.mc-btn.blue { background: #3498db; }
+.mc-btn.gray { background: #7e7e7e; }
+.mc-btn:active { transform: scale(0.96); box-shadow: none; }
+.info-box { background: #8b8b8b; border: 2px solid #000; padding: 10px; color: white; font-size: 13px; text-align: center; }
+
+/* ------------------------------------------------ */
+/* كودك الأصلي كما هو مع إصلاح زر التنزيل فقط */
+html, body { 
+    margin: 0; padding: 0;
+    font-family: 'Segoe UI', Tahoma, sans-serif; 
+    background: transparent; color: white; 
+    overflow: hidden; overscroll-behavior-y: contain; 
+    -webkit-tap-highlight-color: transparent;
+}
+#splash {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: #0f2027; display: flex; flex-direction: column; 
+    justify-content: center; align-items: center; z-index: 9999;
+    transition: opacity 0.8s ease-in-out;
+}
+.splash-content { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.pulsing-logo { width: 120px; display: block; margin: 0 auto; animation: logoPop 2s infinite ease-in-out; }
+@keyframes logoPop { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+.logo-text { color: white; margin-top: 15px; font-size: 24px; }
+.diamond { color: #00e5ff; }
+.fixed-header-container { position: fixed; top: 0; width: 100%; z-index: 100; display: flex; flex-direction: column; align-items: center; background: transparent; padding-bottom: 10px; }
+.header-grass { width: 100%; height: 25px; background: url('grass_block.png') repeat-x; background-size: contain; margin-bottom: 5px; }
+.main-title { font-size: 35px; font-weight: 900; margin: 15px 0 5px 0; text-shadow: 3px 3px 0px #000; }
+.tabs { display: flex; gap: 10px; width: 94%; margin-bottom: 15px; }
+.tab { flex: 1; background: #2a2a2a; border-radius: 15px; padding: 12px 5px; display: flex; flex-direction: column; align-items: center; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+.tab-img { width: 28px; height: 28px; margin-bottom: 6px; }
+.tab span { font-size: 12px; font-weight: bold; color: #aaa; }
+.tab.active { background: #5db35e !important; border: 1px solid #7ed97f; }
+.tab.active span { color: white; }
+.search-bar-container { width: 100%; display: flex; justify-content: center; }
+.search-wrapper { width: 92%; position: relative; }
+#searchInput { width: 100%; padding: 15px 15px 15px 45px; border-radius: 20px; border: none; background: white; color: #333; font-size: 15px; font-weight: bold; box-shadow: 0 5px 15px rgba(0,0,0,0.3); outline: none; box-sizing: border-box; }
+.search-icon { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); font-size: 20px; color: #777; }
+.scrollable-area { position: absolute; top: 250px; bottom: 0; width: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.mods-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; padding: 5px 15px 30px 15px; }
+.mod-box { background: white; color: #333; border-radius: 20px; aspect-ratio: 1 / 1.15; display: flex; flex-direction: column; overflow: hidden; border: 3px solid #000000; box-shadow: 0 10px 0px #000000; margin-bottom: 10px; }
+.mod-img-container { width: 100%; height: 60%; }
+.mod-img-container img { width: 100%; height: 100%; object-fit: cover; }
+.mod-box h3 { font-size: 12px; margin: 8px 5px 2px; font-weight: bold; text-align: center; }
+.stars { color: #f1c40f; font-size: 10px; text-align: center; margin-bottom: 5px; }
+
+/* 🛠️ تم إصلاح زر التنزيل هنا ليكون مستطيلاً وبإطار أسود 🛠️ */
+.download-btn { 
+    width: 85%; 
+    height: 40px;
+    background: #3498db; 
+    color: white; 
+    border: 3px solid #000; 
+    border-radius: 10px; 
+    font-weight: bold; 
+    margin: 0 auto 10px auto; 
+    font-size: 14px;
+    box-shadow: 0 4px 0px #000;
+    cursor: pointer;
+    display: block;
+}
+.download-btn:active { transform: translateY(2px); box-shadow: 0 2px 0px #000; }
+
+#mod-detail { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); z-index: 5000; justify-content: center; align-items: center; }
+.detail-box { background: white; color: #333; width: 85%; max-width: 400px; padding: 25px; border-radius: 20px; text-align: center; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.5); animation: scaleUp 0.3s ease-out; border: 4px solid #000; }
+@keyframes scaleUp { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.close-btn { position: absolute; top: 10px; right: 15px; font-size: 25px; cursor: pointer; color: #333; font-weight: bold; }
+#mod-img { width: 100%; max-height: 180px; object-fit: contain; border-radius: 15px; margin-bottom: 15px; margin-top: 10px;}
+#mod-name { font-size: 18px; margin: 5px 0; font-weight: bold; }
+#mod-desc { font-size: 13px; color: #666; margin: 10px 0; line-height: 1.4; }
+.modal-download-btn { width: 100%; background: #3498db; color: white; border: 3px solid #000; padding: 12px; border-radius: 10px; font-weight: bold; margin-top: 15px; font-size: 14px;}
+.fixed-background { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: url("rabah.jpg") no-repeat center top; background-size: cover; z-index: -1; }
+
+/* ⚠️ تنبيه عدم الاتصال بالإنترنت ⚠️ */
+#no-internet {
+    display: none; /* مخفي في البداية */
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: #0f2027; /* نفس لون الـ Splash عندك */
+    z-index: 10000; /* فوق كل شيء */
+    flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; color: white;
+}
+
+.offline-box {
+    border: 4px solid #3498db; border-radius: 20px;
+    padding: 30px; background: #2a2a2a; width: 80%;
+}
+
+.offline-icon { font-size: 50px; margin-bottom: 15px; }

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Diamond Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<audio id="click-sound" src="salah.mp3" preload="auto"></audio>
+
+<div id="sidebar-overlay" onclick="toggleSidebar()"></div>
+<div id="sidebar">
+    <div class="sidebar-header">
+        <span class="sidebar-title">القائمة</span>
+        <span class="close-sidebar" onclick="toggleSidebar()">×</span>
+    </div>
+    <div class="sidebar-content">
+        <div class="sidebar-section">
+            <p class="section-label">تواصل معنا</p>
+            <button class="mc-btn blue" onclick="window.open('https://www.facebook.com/share/1aAWonyMLs/')">صفحتنا على فيسبوك</button>
+        </div>
+        <div class="sidebar-section">
+            <p class="section-label">تطبيقات مشهورة</p>
+            <button class="mc-btn blue" onclick="window.open('https://minecraft-bedrock-library.netlify.app/?fbclid=IwZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPMjc1MjU0NjkyNTk4Mjc5AAEepDhL0X7e_74ALIn9oj6Z7TbyO86rINYPJIP5jkkR_lNOedQIjfhzKMpVaNA_aem_BtYOIjnI4MLZbArdHPZmHQ')">  مكتبة ماين كرافت للاصدارات</button>
+        </div>
+        
+        
+        
+        <div class="sidebar-section">
+            <p class="section-label">معلومات</p>
+            <div class="info-box">
+                Diamond Hub v1.0<br>
+                تطبيق مخصص لعشاق ماين كرافت العرب.
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="no-internet">
+    <div class="offline-box">
+        <div class="offline-icon">📡❌</div>
+        <h2>ليس هناك اتصال بالشبكة</h2>
+        <p>يرجى التحقق من الإنترنت وحاول مجدداً</p>
+        <button class="mc-btn blue" onclick="location.reload()">إعادة المحاولة</button>
+    </div>
+</div>
+
+
+<div id="splash">
+    <div class="splash-content">
+        <img src="1.png" alt="Logo" class="pulsing-logo">
+        <h1 class="logo-text"><span class="diamond">Diamond</span> Hub</h1>
+    </div>
+</div>
+
+<div class="fixed-background"></div>
+
+<div id="main">
+    <div class="fixed-header-container">
+        <div class="menu-btn" onclick="toggleSidebar()">
+            <span></span><span></span><span></span>
+        </div>
+
+        <h1 class="main-title"><span class="diamond">Diamond</span> Hub</h1>
+        <div class="header-grass"></div>
+        <div class="tabs">
+            <div class="tab" id="tab-skins" onclick="showTab('skins', this)"><img src="Sk.png" class="tab-img"><span>Skins</span></div>
+            <div class="tab" id="tab-mc" onclick="showTab('mc', this)"><img src="mi.jpg" class="tab-img"><span>MC</span></div>
+            <div class="tab" id="tab-maps" onclick="showTab('maps', this)"><img src="Ma.png" class="tab-img"><span>Maps</span></div>
+            <div class="tab active" id="tab-mods" onclick="showTab('mods', this)"><img src="Pi.png" class="tab-img"><span>Mods</span></div>
+        </div>
+        <div class="search-bar-container">
+            <div class="search-wrapper">
+                <input type="text" id="searchInput" placeholder="ابحث هنا..." oninput="filterSearch()">
+                <span class="search-icon">🔍</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="scrollable-area">
+        <div id="mods" class="tab-content"><div id="mods-list" class="mods-container"></div></div>
+        <div id="maps" class="tab-content" style="display:none;"><div id="maps-list" class="mods-container"></div></div>
+        <div id="mc" class="tab-content" style="display:none;"><div id="mc-list" class="mods-container"></div></div>
+        <div id="skins" class="tab-content" style="display:none;"><div id="skins-list" class="mods-container"></div></div>
+    </div>
+</div>
+
+<div id="mod-detail" onclick="closeModDetailOutside(event)">
+    <div class="detail-box">
+        <span class="close-btn" onclick="closeModDetail()">✖</span>
+        <img id="mod-img" src="">
+        <h2 id="mod-name"></h2>
+        <p id="mod-desc"></p>
+        <button class="modal-download-btn" onclick="downloadMod()">تنزيل مباشر</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
